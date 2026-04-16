@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Healthcare Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-left">
+                <div class="bot-avatar">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <div class="bot-info">
+                    <h2>HealthAssist AI</h2>
+                    <span class="status">Online</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Disclaimer alert -->
+        <div class="disclaimer">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <p><strong>Disclaimer:</strong> This is not a medical diagnosis tool. Always consult a doctor for medical advice.</p>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-messages" id="chat-messages">
+            <!-- Messages will be injected here via JS -->
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                <div class="bot-avatar-small"><i class="fa-solid fa-user-doctor"></i></div>
+                <div class="bubble bot">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-container">
+            <button id="voice-btn" class="icon-btn" title="Voice Input">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+            <input type="text" id="message-input" placeholder="Describe symptoms... (e.g. 'I have a fever')" autocomplete="off">
+            <button id="send-btn" class="send-btn">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
